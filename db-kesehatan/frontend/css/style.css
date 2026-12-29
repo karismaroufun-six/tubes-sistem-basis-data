@@ -41,3 +41,9 @@ svg text{fill:var(--mute);font-size:11px}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 @media (max-width:720px){.app{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}nav .brand,nav .who{width:100%;padding:4px 8px}nav .who{margin:0}main{padding:16px}}
+
+main,.bar label{min-width:0}
+.bar label,.bar select{max-width:100%}
+.item{border-top:1px solid var(--line);padding-top:12px}
+button:disabled,input:disabled,select:disabled{opacity:.65;cursor:default}
+.pg{flex-wrap:wrap}

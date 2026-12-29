@@ -1,0 +1,8 @@
+OK   Login tiga peran. Tanpa token dan sandi salah menghasilkan HTTP 401.
+OK   Dasbor, pembatasan peran (403), batas halaman (400), filter IGD dan penyamaran identitas.
+OK   Laporan 2026 cocok dengan SQL untuk 117,577 kunjungan selesai dan Rp25,169,877,500.00.
+OK   CRUD pasien, nama berapostrof, enkripsi telepon dan tiga aksi audit dengan ID pelaku.
+OK   Tambah, cari dan ubah obat. Perubahan dengan stok lama ditolak (409).
+OK   Hapus obat uji. Rollback dua item, stok 204 tetap 204, tanpa resep atau audit tambahan.
+OK   Dua pengiriman bersamaan KJ-0999733, HTTP [201, 409], 1 resep, stok 204 menjadi 202.
+OK   Ketiga token ditolak setelah logout.

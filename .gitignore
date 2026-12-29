@@ -3,3 +3,15 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Kredensial uji, paket Node, keluaran lokal dan dump penuh
+.akses.json
+*.cnf
+node_modules/
+*.log
+*.jtl
+hasil-lokal/
+db-kesehatan/testing/jmeter/hasil/
+db-kesehatan/testing/jmeter/*.csv
+full.sql
+*.sql.gz

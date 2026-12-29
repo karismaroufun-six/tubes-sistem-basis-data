@@ -1,0 +1,13 @@
+OK 07-login
+admin01 Dasbor, Pasien, Obat, Kunjungan, Resep, Laporan bulanan
+OK 08-dasbor
+OK 09-pasien
+OK 10-obat
+operator03 Dasbor, Pasien, Obat, Kunjungan, Resep
+OK 11-kunjungan
+OK 12-resep
+OK 13-tersimpan
+manajer02 Dasbor, Kunjungan, Laporan bulanan
+OK 14-manajer
+OK 15-laporan
+OK CRUD, paginasi, filter, penyimpanan resep, penyamaran, laporan dan logout. Error JS: 0

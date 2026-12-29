@@ -1,0 +1,8 @@
+pengguna,skenario,permintaan,gagal,rata_ms,median_ms,p95_ms,p99_ms,sukses_per_detik,error_persen
+1,Semua,95,0,128.6,19,535,794,0.799,0.0
+1,Login,16,0,113.75,108.5,150,150,0.135,0.0
+1,Cari nomor,16,0,9.5,9.0,11,11,0.135,0.0
+1,Filter layanan,16,0,55.38,9.0,748,748,0.135,0.0
+1,Halaman selanjutnya,16,0,51.5,9.0,691,691,0.135,0.0
+1,Laporan,16,0,478.81,470.5,794,794,0.135,0.0
+1,Resep,15,0,58.27,22,543,543,0.126,0.0

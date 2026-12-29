@@ -1,0 +1,13 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD Ryzen 3 3250U with Radeon Graphics",
+  "prosesor_logis": 4,
+  "ram_GiB": 13.95,
+  "mysql": "8.0.30",
+  "buffer_MiB": 512,
+  "max_connections": 151,
+  "slow_query_log": 1,
+  "long_query_time": 2.0,
+  "log_bin": 1,
+  "binlog_format": "ROW"
+}

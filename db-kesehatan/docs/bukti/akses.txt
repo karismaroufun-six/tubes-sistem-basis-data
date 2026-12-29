@@ -1,0 +1,118 @@
+usr_admin `role_admin`@`%`
+DIIZINKAN SELECT username FROM users LIMIT 1
+DIIZINKAN SELECT aksi FROM audit_log LIMIT 1
+DIIZINKAN DELETE FROM obat WHERE 1=0
+DITOLAK DELETE FROM audit_log WHERE 1=0 | 1142 DELETE command denied to user 'usr_admin'@'localhost' for table 'audit_log'
+usr_operator `role_operator`@`%`
+DIIZINKAN SELECT no_rm_samaran FROM v_pasien_terbatas LIMIT 1
+DIIZINKAN UPDATE pasien SET kota='Surabaya' WHERE id=1
+DIIZINKAN UPDATE obat SET stok=stok WHERE id=1
+DITOLAK UPDATE pasien SET no_rm=no_rm WHERE id=1 | 1143 UPDATE command denied to user 'usr_operator'@'localhost' for column 'no_rm' in table 'pasien'
+DITOLAK SELECT username FROM users LIMIT 1 | 1142 SELECT command denied to user 'usr_operator'@'localhost' for table 'users'
+DITOLAK DELETE FROM pasien WHERE 1=0 | 1142 DELETE command denied to user 'usr_operator'@'localhost' for table 'pasien'
+DITOLAK UPDATE obat SET harga=harga WHERE 1=0 | 1143 UPDATE command denied to user 'usr_operator'@'localhost' for column 'harga' in table 'obat'
+usr_manajer `role_manajer`@`%`
+DIIZINKAN SELECT biaya FROM v_laporan_kunjungan_manajer LIMIT 1
+DIIZINKAN SELECT stok FROM obat LIMIT 1
+DITOLAK SELECT id FROM pasien LIMIT 1 | 1142 SELECT command denied to user 'usr_manajer'@'localhost' for table 'pasien'
+DITOLAK SELECT id FROM kunjungan LIMIT 1 | 1142 SELECT command denied to user 'usr_manajer'@'localhost' for table 'kunjungan'
+DITOLAK UPDATE obat SET stok=stok WHERE 1=0 | 1142 UPDATE command denied to user 'usr_manajer'@'localhost' for table 'obat'
+app_klinik NONE
+DIIZINKAN SELECT username FROM users LIMIT 1
+DIIZINKAN UPDATE kunjungan SET status=status WHERE 1=0
+DITOLAK UPDATE users SET aktif=0 WHERE 1=0 | 1142 UPDATE command denied to user 'app_klinik'@'localhost' for table 'users'
+DITOLAK DELETE FROM audit_log WHERE 1=0 | 1142 DELETE command denied to user 'app_klinik'@'localhost' for table 'audit_log'
+DITOLAK SELECT nama FROM users LIMIT 1 | 1143 SELECT command denied to user 'app_klinik'@'localhost' for column 'nama' in table 'users'
+usr_admin `role_admin`@`%`
+DIIZINKAN SELECT id FROM v_users_aman LIMIT 1
+usr_operator `role_operator`@`%`
+DITOLAK SELECT id FROM v_users_aman LIMIT 1 | 1142 SELECT command denied to user 'usr_operator'@'localhost' for table 'v_users_aman'
+usr_admin `role_admin`@`%`
+DIIZINKAN SELECT id FROM users LIMIT 1
+usr_manajer `role_manajer`@`%`
+DITOLAK SELECT id FROM users LIMIT 1 | 1142 SELECT command denied to user 'usr_manajer'@'localhost' for table 'users'
+usr_admin `role_admin`@`%`
+DIIZINKAN DELETE FROM pasien WHERE 1=0
+usr_operator `role_operator`@`%`
+DITOLAK DELETE FROM pasien WHERE 1=0 | 1142 DELETE command denied to user 'usr_operator'@'localhost' for table 'pasien'
+usr_admin `role_admin`@`%`
+DIIZINKAN UPDATE dokter SET tarif=tarif WHERE 1=0
+usr_operator `role_operator`@`%`
+DITOLAK UPDATE dokter SET tarif=tarif WHERE 1=0 | 1142 UPDATE command denied to user 'usr_operator'@'localhost' for table 'dokter'
+usr_admin `role_admin`@`%`
+DIIZINKAN UPDATE obat SET harga=harga WHERE 1=0
+usr_operator `role_operator`@`%`
+DITOLAK UPDATE obat SET harga=harga WHERE 1=0 | 1143 UPDATE command denied to user 'usr_operator'@'localhost' for column 'harga' in table 'obat'
+usr_admin `role_admin`@`%`
+DIIZINKAN DELETE FROM kunjungan WHERE 1=0
+usr_operator `role_operator`@`%`
+DITOLAK DELETE FROM kunjungan WHERE 1=0 | 1142 DELETE command denied to user 'usr_operator'@'localhost' for table 'kunjungan'
+usr_admin `role_admin`@`%`
+DIIZINKAN DELETE FROM resep WHERE 1=0
+usr_operator `role_operator`@`%`
+DITOLAK DELETE FROM resep WHERE 1=0 | 1142 DELETE command denied to user 'usr_operator'@'localhost' for table 'resep'
+usr_admin `role_admin`@`%`
+DIIZINKAN SELECT id FROM audit_log LIMIT 1
+usr_operator `role_operator`@`%`
+DITOLAK SELECT id FROM audit_log LIMIT 1 | 1142 SELECT command denied to user 'usr_operator'@'localhost' for table 'audit_log'
+usr_operator `role_operator`@`%`
+DIIZINKAN SELECT no_rm_samaran FROM v_pasien_terbatas LIMIT 1
+usr_manajer `role_manajer`@`%`
+DITOLAK SELECT no_rm_samaran FROM v_pasien_terbatas LIMIT 1 | 1142 SELECT command denied to user 'usr_manajer'@'localhost' for table 'v_pasien_terbatas'
+usr_operator `role_operator`@`%`
+DIIZINKAN UPDATE pasien SET kota='Solo' WHERE 1=0
+usr_manajer `role_manajer`@`%`
+DITOLAK UPDATE pasien SET kota='Solo' WHERE 1=0 | 1142 UPDATE command denied to user 'usr_manajer'@'localhost' for table 'pasien'
+usr_operator `role_operator`@`%`
+DIIZINKAN SELECT nama FROM dokter LIMIT 1
+usr_manajer `role_manajer`@`%`
+DITOLAK SELECT nama FROM dokter LIMIT 1 | 1142 SELECT command denied to user 'usr_manajer'@'localhost' for table 'dokter'
+usr_operator `role_operator`@`%`
+DIIZINKAN UPDATE obat SET stok=stok WHERE 1=0
+usr_manajer `role_manajer`@`%`
+DITOLAK UPDATE obat SET stok=stok WHERE 1=0 | 1142 UPDATE command denied to user 'usr_manajer'@'localhost' for table 'obat'
+usr_operator `role_operator`@`%`
+DIIZINKAN UPDATE kunjungan SET status=status WHERE 1=0
+usr_manajer `role_manajer`@`%`
+DITOLAK UPDATE kunjungan SET status=status WHERE 1=0 | 1142 UPDATE command denied to user 'usr_manajer'@'localhost' for table 'kunjungan'
+usr_operator `role_operator`@`%`
+DIIZINKAN SELECT jumlah FROM resep LIMIT 1
+usr_manajer `role_manajer`@`%`
+DITOLAK SELECT jumlah FROM resep LIMIT 1 | 1142 SELECT command denied to user 'usr_manajer'@'localhost' for table 'resep'
+usr_manajer `role_manajer`@`%`
+DIIZINKAN SELECT biaya FROM v_laporan_kunjungan_manajer LIMIT 1
+usr_operator `role_operator`@`%`
+DITOLAK SELECT biaya FROM v_laporan_kunjungan_manajer LIMIT 1 | 1142 SELECT command denied to user 'usr_operator'@'localhost' for table 'v_laporan_kunjungan_manajer'
+usr_manajer `role_manajer`@`%`
+DIIZINKAN SELECT nama FROM v_dokter_publik LIMIT 1
+app_klinik NONE
+DITOLAK SELECT nama FROM v_dokter_publik LIMIT 1 | 1142 SELECT command denied to user 'app_klinik'@'localhost' for table 'v_dokter_publik'
+app_klinik NONE
+DIIZINKAN SELECT username,peran FROM users LIMIT 1
+usr_manajer `role_manajer`@`%`
+DITOLAK SELECT username,peran FROM users LIMIT 1 | 1142 SELECT command denied to user 'usr_manajer'@'localhost' for table 'users'
+app_klinik NONE
+DIIZINKAN UPDATE kunjungan SET status=status WHERE 1=0
+usr_manajer `role_manajer`@`%`
+DITOLAK UPDATE kunjungan SET status=status WHERE 1=0 | 1142 UPDATE command denied to user 'usr_manajer'@'localhost' for table 'kunjungan'
+app_klinik NONE
+DIIZINKAN DELETE FROM obat WHERE 1=0
+usr_manajer `role_manajer`@`%`
+DITOLAK DELETE FROM obat WHERE 1=0 | 1142 DELETE command denied to user 'usr_manajer'@'localhost' for table 'obat'
+app_klinik NONE
+DIIZINKAN SELECT no_rm FROM pasien LIMIT 1
+usr_manajer `role_manajer`@`%`
+DITOLAK SELECT no_rm FROM pasien LIMIT 1 | 1142 SELECT command denied to user 'usr_manajer'@'localhost' for table 'pasien'
+app_klinik NONE
+DIIZINKAN INSERT INTO resep (kunjungan_id,obat_id,jumlah,dosis,aturan_pakai,lama_hari,harga_satuan) SELECT 1,1,1,'uji','uji',1,0 WHERE 1=0
+usr_manajer `role_manajer`@`%`
+DITOLAK INSERT INTO resep (kunjungan_id,obat_id,jumlah,dosis,aturan_pakai,lama_hari,harga_satuan) SELECT 1,1,1,'uji','uji',1,0 WHERE 1=0 | 1142 INSERT command denied to user 'usr_manajer'@'localhost' for table 'resep'
+21 pasangan izin berhasil diperiksa.
+GRANT OPTION sementara untuk v_dokter_publik berhasil.
+usr_admin `role_admin`@`%`
+DIIZINKAN SELECT id FROM v_dokter_publik LIMIT 1
+REVOKE berhasil.
+usr_admin `role_admin`@`%`
+DITOLAK SELECT id FROM v_dokter_publik LIMIT 1 | 1142 SELECT command denied to user 'usr_admin'@'localhost' for table 'v_dokter_publik'
+Literal tanpa parameter ditolak dengan kode 1064
+Prepared statement mempertahankan nama dengan apostrof.

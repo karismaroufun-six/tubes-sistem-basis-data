@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365">
+<rect width="760" height="365" fill="#fff"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#123f48">
+<text x="32" y="34" font-size="21" font-weight="bold">Diagnostik Python · p95 HTTP (ms)</text>
+<path d="M45 115.0 H727" stroke="#b65b27" stroke-dasharray="5 6"/>
+<text x="44" y="107.0" fill="#b65b27">2.000 ms</text>
+<path d="M45 295 H727" stroke="#778c92"/>
+<rect x="265.5" y="246.85" width="44" height="48.150000000000006" fill="#087581"/>
+<text x="287.5" y="239.85" text-anchor="middle">535</text>
+<text x="287.5" y="318" text-anchor="middle">1</text>
+<rect x="554.5" y="249.82" width="44" height="45.18000000000001" fill="#087581"/>
+<text x="576.5" y="242.82" text-anchor="middle">502</text>
+<text x="576.5" y="318" text-anchor="middle">2</text>
+<text x="380" y="349" text-anchor="middle">Pengguna bersamaan</text></g></svg>

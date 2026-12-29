@@ -1,0 +1,3 @@
+pengguna,skenario,permintaan,gagal,rata_ms,median_ms,p95_ms,p99_ms,sukses_per_detik,error_persen,puncak_koneksi,max_used_connections,tunggu_kunci,kueri_lambat,cpu_rata,ram_puncak_GiB,sukses_201,resep_baru,selesai,stok_berkurang,nilai_obat,stok_minimum,obat_tidak_cocok,konsisten,lulus
+1,Semua,95,0,128.6,19,535,794,0.799,0.0,3,3,0,0,70.4,9.94,15,15,15,15,411000.00,28,0,True,True
+2,Semua,195,0,104.86,17,502,596,1.623,0.0,3,3,0,0,56.3,10.09,32,32,32,32,884000.00,28,0,True,True

@@ -1,0 +1,8 @@
+pengguna,skenario,permintaan,gagal,rata_ms,median_ms,p95_ms,p99_ms,sukses_per_detik,error_persen
+1,Semua,55,0,946.09,660,2772,4748,0.461,0.0
+1,Login,10,0,953.9,644.5,3349,3349,0.084,0.0
+1,Cari nomor,9,0,774.11,429,2772,2772,0.075,0.0
+1,Filter layanan,9,0,836.44,594,2206,2206,0.075,0.0
+1,Halaman selanjutnya,9,0,1058,687,4748,4748,0.075,0.0
+1,Laporan,9,0,1398.33,1222,2471,2471,0.075,0.0
+1,Resep,9,0,654.89,599,1203,1203,0.075,0.0

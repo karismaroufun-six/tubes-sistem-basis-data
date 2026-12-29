@@ -1,0 +1,3 @@
+python testing/jmeter/jalankan.py --cek
+XML valid. 4 pengendali transaksi, 7 permintaan dan 7 pemeriksaan respons.
+1444 baris kunjungan.csv

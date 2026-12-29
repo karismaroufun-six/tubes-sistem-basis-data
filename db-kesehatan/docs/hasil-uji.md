@@ -81,7 +81,7 @@ Nilai `CHECKSUM TABLE` dan jumlah baris ketujuh tabel sama pada kedua instance. 
 
 Pada salinan hasil pemulihan, skrip audit dari `origin/feature/security` commit `e368a34` diuji secara lokal. Perubahan stok obat ID 1 oleh pengguna ID 3 menghasilkan satu catatan UPDATE. Setelah `ROLLBACK`, log kembali berjumlah 5.000. [Keluaran uji audit](bukti/audit.txt) mencatat jumlah trigger, identitas, aksi, tabel, ID objek dan jumlah log setelah rollback.
 
-[Sampel monitoring](bukti/monitoring.txt) diambil sebelum ada beban aplikasi. Pengukuran JMeter, CPU, RAM dan konsistensi transaksi saat uji beban perlu dilakukan bersama tim setelah backend terhubung.
+[Sampel monitoring](bukti/monitoring.txt) diambil sebelum ada beban aplikasi. Lihat [hasil integrasi Node.js](integrasi.md) untuk pengujian lanjutan setelah backend terhubung. Pengukuran Apache JMeter resmi dicatat terpisah.
 
 ## Bukti pengujian
 

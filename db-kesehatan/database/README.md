@@ -4,9 +4,9 @@ Untuk tugas besar Kelompok 5. Jalankan dari folder `db-kesehatan/database` mengg
 
 ## 1. Siapkan database kosong
 
-Jalankan `schema.sql` di HeidiSQL atau MySQL Workbench pada server MySQL lokal. Jika database Week 1 masih dipakai, pilih nama baru di perintah CREATE DATABASE dan USE pada `schema.sql`, di `DB_NAME` dalam `.env`, dan di USE pada `indexing.sql`.
+Jalankan `schema.sql` di HeidiSQL atau MySQL Workbench pada server MySQL lokal. Jika database Week 1 masih dipakai, gunakan instance MySQL latihan lain. Pemasang hak akses mengharapkan nama `db_kesehatan`.
 
-Jalankan generator setelah membuat skema kosong dan sebelum memasang trigger dari `security/audit.sql`. Skrip audit menambah pengguna dan mencatat perubahan sehingga jumlah awal bisa berbeda. Generator memerlukan izin SELECT, INSERT, dan UPDATE pada tabel proyek. Jika salah satu tabel sudah berisi data, proses berhenti tanpa menghapus isinya.
+Jalankan generator setelah membuat skema kosong dan sebelum memasang trigger dari `security/audit.sql`. Jalankan `security/siapkan.py` sesudah generator agar trigger hanya mencatat aktivitas aplikasi. Generator memerlukan izin SELECT, INSERT, dan UPDATE pada tabel proyek. Jika salah satu tabel sudah berisi data, proses berhenti tanpa menghapus isinya.
 
 ## 2. Siapkan Python
 
