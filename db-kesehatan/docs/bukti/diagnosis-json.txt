@@ -1,0 +1,41 @@
+Percobaan pertama (gagal pada checksum audit_log)
+
+Full backup | kunjungan awal = 1000000
+Full full-20261227-112352-793 | 130239925 byte | 26.961 s | klinik-bin.000005 posisi 476
+SHA-256 full.sql cocok.
+Binlog klinik-bin.000005 | 524 byte
+INSERT PITR-e286115c335d4b25 | id 1000001 | 2026-12-27 11:24:33.621573
+Sebelum simulasi
+Tabel             COUNT(*)    CHECKSUM TABLE
+users                 3000        2546390638
+pasien               10000        2257932812
+dokter               10000        3563979799
+obat                 10000         804965166
+kunjungan          1000001        1593718885
+resep                10000        2977516144
+audit_log             5000        2232140266
+DELETE FROM db_kesehatan.kunjungan WHERE id=1000001 AND no_kunjungan='PITR-e286115c335d4b25'
+2026-12-27 11:24:50.433541 | 1 baris terhapus | batas klinik-bin.000006 posisi 564
+Binlog klinik-bin.000006 | 999 byte
+Restore full.sql = 527.615 detik
+mysqlbinlog --start-position=476 --stop-position=564 klinik-bin.000005 klinik-bin.000006
+Replay = 0.612 detik
+Setelah PITR
+Tabel             COUNT(*)    CHECKSUM TABLE
+users                 3000        2546390638
+pasien               10000        2257932812
+dokter               10000        3563979799
+obat                 10000         804965166
+kunjungan          1000001        1593718885
+resep                10000        2977516144
+audit_log             5000        3178831376
+
+Verifikasi 5.000 entri setelah koreksi format nilai_obat
+
+5000
+db_kesehatan.uji_audit	3994855141
+db_kesehatan.baca_ulang	3994855141
+5000
+STRING	5000
+db_kesehatan.audit_log	3994855141
+db_kesehatan.kunjungan	3569486380

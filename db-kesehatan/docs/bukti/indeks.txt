@@ -1,0 +1,98 @@
+nama	baris	data_byte	indeks_byte	total_mib
+kunjungan	1000000	111804416	192331776	290.05
+dokter	10000	1589248	786432	2.27
+obat	10000	1589248	606208	2.09
+pasien	10000	1589248	720896	2.20
+resep	10000	1589248	835584	2.31
+audit_log	5000	1589248	327680	1.83
+users	3000	1589248	114688	1.63
+tabel	indeks	kolom	unik	terlihat
+audit_log	idx_audit_objek_waktu	nama_tabel, record_id, waktu	Tidak	YES
+audit_log	idx_audit_user_waktu	user_id, waktu	Tidak	YES
+audit_log	PRIMARY	id	Ya	YES
+dokter	idx_dokter_spesialis_nama	spesialis, nama	Tidak	YES
+dokter	PRIMARY	id	Ya	YES
+dokter	uq_dokter_no_str	no_str	Ya	YES
+kunjungan	idx_kunjungan_dokter	dokter_id	Tidak	YES
+kunjungan	idx_kunjungan_jenis_tanggal	jenis, tanggal, id	Tidak	YES
+kunjungan	idx_kunjungan_pasien_tanggal	pasien_id, tanggal	Tidak	YES
+kunjungan	idx_kunjungan_petugas	petugas_id	Tidak	YES
+kunjungan	idx_kunjungan_tanggal	tanggal, id	Tidak	YES
+kunjungan	PRIMARY	id	Ya	YES
+kunjungan	uq_kunjungan_nomor	no_kunjungan	Ya	YES
+obat	idx_obat_golongan_harga	golongan, harga	Tidak	YES
+obat	PRIMARY	id	Ya	YES
+obat	uq_obat_kode	kode	Ya	YES
+pasien	idx_pasien_nama	nama	Tidak	YES
+pasien	PRIMARY	id	Ya	YES
+pasien	uq_pasien_no_rm	no_rm	Ya	YES
+resep	idx_resep_jumlah_lama	jumlah, lama_hari	Tidak	YES
+resep	idx_resep_obat	obat_id	Tidak	YES
+resep	PRIMARY	id	Ya	YES
+resep	uq_resep_kunjungan_obat	kunjungan_id, obat_id	Ya	YES
+users	PRIMARY	id	Ya	YES
+users	uq_users_username	username	Ya	YES
+pengujian
+Q1 | Resep berdasarkan jumlah dan lama hari
+EXPLAIN
+-> Filter: ((resep.lama_hari = 3) and (resep.jumlah = 3))  (cost=1048.85 rows=205) (actual time=0.149..35.347 rows=1270 loops=1)
+    -> Table scan on resep  (cost=1048.85 rows=10246) (actual time=0.136..31.352 rows=10000 loops=1)
+
+EXPLAIN
+-> Index lookup on resep using idx_resep_jumlah_lama (jumlah=3, lama_hari=3)  (cost=199.75 rows=1270) (actual time=1.553..7.814 rows=1270 loops=1)
+
+pengujian
+Q2 | Halaman pertama kunjungan IGD selama 30 hari terakhir dalam data
+EXPLAIN
+-> Limit: 25 row(s)  (cost=57053.50 rows=25) (actual time=7693.512..7693.530 rows=25 loops=1)
+    -> Sort: kunjungan.tanggal DESC, kunjungan.id DESC, limit input to 25 row(s) per chunk  (cost=57053.50 rows=996275) (actual time=7693.510..7693.521 rows=25 loops=1)
+        -> Filter: ((kunjungan.jenis = 'IGD') and (kunjungan.tanggal >= <cache>((@awal))) and (kunjungan.tanggal < <cache>((@akhir))))  (cost=57053.50 rows=996275) (actual time=7631.277..7688.801 rows=1876 loops=1)
+            -> Table scan on kunjungan  (cost=57053.50 rows=996275) (actual time=0.329..5945.064 rows=1000000 loops=1)
+
+EXPLAIN
+-> Limit: 25 row(s)  (cost=844.46 rows=25) (actual time=2.568..2.600 rows=25 loops=1)
+    -> Index range scan on kunjungan using idx_kunjungan_jenis_tanggal over (jenis = 'IGD' AND '2026-11-27 00:00:00' <= tanggal < '2026-12-27 00:00:00') (reverse), with index condition: ((kunjungan.jenis = 'IGD') and (kunjungan.tanggal >= <cache>((@awal))) and (kunjungan.tanggal < <cache>((@akhir))))  (cost=844.46 rows=1876) (actual time=2.566..2.593 rows=25 loops=1)
+
+pengujian
+Q3 | Katalog obat berdasarkan golongan dan harga
+EXPLAIN
+-> Filter: ((obat.golongan = 'Antibiotik') and (obat.harga < 15000.00))  (cost=962.75 rows=521) (actual time=0.595..46.949 rows=264 loops=1)
+    -> Table scan on obat  (cost=962.75 rows=9385) (actual time=0.541..37.732 rows=10000 loops=1)
+
+EXPLAIN
+-> Index range scan on obat using idx_obat_golongan_harga over (golongan = 'Antibiotik' AND harga < 15000.00), with index condition: ((obat.golongan = 'Antibiotik') and (obat.harga < 15000.00))  (cost=119.06 rows=264) (actual time=0.162..6.186 rows=264 loops=1)
+
+pengujian
+Q4 | Awalan nomor rekam medis
+EXPLAIN
+-> Filter: (pasien.no_rm like 'RM-00050%')  (cost=1028.85 rows=1116) (actual time=28.893..49.707 rows=100 loops=1)
+    -> Table scan on pasien  (cost=1028.85 rows=10046) (actual time=0.211..40.442 rows=10000 loops=1)
+
+EXPLAIN
+-> Index range scan on pasien using uq_pasien_no_rm over ('RM-00050' <= no_rm <= 'RM-00050????????????????????????????????????????????????'), with index condition: (pasien.no_rm like 'RM-00050%')  (cost=45.26 rows=100) (actual time=0.078..0.763 rows=100 loops=1)
+
+pengujian
+Q5 | Pencarian tepat nomor STR
+EXPLAIN
+-> Filter: (dokter.no_str = 'STR-0005000')  (cost=1034.35 rows=1) (actual time=22.069..44.015 rows=1 loops=1)
+    -> Table scan on dokter  (cost=1034.35 rows=10101) (actual time=0.127..24.660 rows=10000 loops=1)
+
+EXPLAIN
+-> Rows fetched before execution  (cost=0.00..0.00 rows=1) (actual time=0.000..0.001 rows=1 loops=1)
+
+jenis	status	jumlah
+IGD	batal	7233
+IGD	selesai	172289
+IGD	terdaftar	266
+Rawat Inap	batal	3960
+Rawat Inap	selesai	95595
+Rawat Inap	terdaftar	134
+Rawat Jalan	batal	28862
+Rawat Jalan	selesai	690617
+Rawat Jalan	terdaftar	1044
+kunjungan_yatim
+0
+resep_yatim
+0
+audit_yatim
+0

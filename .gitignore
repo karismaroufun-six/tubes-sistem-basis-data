@@ -1,0 +1,5 @@
+# Konfigurasi lokal dan lingkungan Python
+.env
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,16 @@
+waktu	versi_mysql	batas_koneksi	log_lambat	ambang_detik
+2026-12-27 11:37:33.945	8.0.30	151	0	10.000000
+Variable_name	Value
+Innodb_row_lock_time	0
+Innodb_row_lock_waits	0
+Max_used_connections	1
+Slow_queries	0
+Threads_connected	1
+Threads_running	2
+Uptime	24
+waktu	total_stok	stok_terendah	stok_negatif
+2026-12-27 11:37:33.981	2689387	28	0
+baris_resep	kunjungan_dengan_resep	jumlah_obat	nilai_obat
+10000	5000	39951	1245117500.00
+jumlah_kunjungan	selesai	total_jasa
+1000000	958501	203953830000.00

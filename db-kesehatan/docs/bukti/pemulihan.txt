@@ -1,0 +1,31 @@
+Full backup | kunjungan awal = 1000000
+Full full-20261227-113753-076 | 130259925 byte | 29.713 s | klinik-bin.000010 posisi 478
+SHA-256 full.sql cocok.
+Binlog klinik-bin.000010 | 526 byte
+INSERT PITR-fd53502ab5889355 | id 1000002 | 2026-12-27 11:38:34.298221
+Sebelum simulasi
+Tabel             COUNT(*)    CHECKSUM TABLE
+users                 3000        2546390638
+pasien               10000        2257932812
+dokter               10000        3563979799
+obat                 10000         804965166
+kunjungan          1000001        3200982794
+resep                10000        2977516144
+audit_log             5000        3994855141
+DELETE FROM db_kesehatan.kunjungan WHERE id=1000002 AND no_kunjungan='PITR-fd53502ab5889355'
+2026-12-27 11:38:40.985516 | 1 baris terhapus | batas klinik-bin.000011 posisi 564
+Binlog klinik-bin.000011 | 999 byte
+Restore full.sql = 405.515 detik
+mysqlbinlog --start-position=478 --stop-position=564 klinik-bin.000010 klinik-bin.000011
+Replay = 0.337 detik
+Setelah PITR
+Tabel             COUNT(*)    CHECKSUM TABLE
+users                 3000        2546390638
+pasien               10000        2257932812
+dokter               10000        3563979799
+obat                 10000         804965166
+kunjungan          1000001        3200982794
+resep                10000        2977516144
+audit_log             5000        3994855141
+7 tabel cocok | PITR-fd53502ab5889355 kembali | 0 transaksi sah hilang
+RTO termasuk arsip log dan verifikasi = 417.273 detik
